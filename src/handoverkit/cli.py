@@ -81,6 +81,23 @@ def scan(
             )
         console.print(table)
 
+    if report.environment_variables:
+        table = Table(title="Environment variables")
+        table.add_column("Variable")
+        table.add_column("Status")
+        table.add_column("Declarations")
+        table.add_column("Source references")
+        for finding in report.environment_variables:
+            table.add_row(
+                finding.name,
+                finding.status,
+                ", ".join(finding.declarations) or "-",
+                ", ".join(finding.references) or "-",
+            )
+        console.print(table)
+    else:
+        console.print("\n[bold]Environment variables:[/bold] none detected")
+
     if report.configuration_files:
         console.print("\n[bold]Configuration files[/bold]")
         for item in report.configuration_files:

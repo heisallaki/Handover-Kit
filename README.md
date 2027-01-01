@@ -24,7 +24,7 @@ handoverkit scan
 handoverkit scan ./path/to/project
 ```
 
-The scanner performs static inspection only. It does not execute project code or modify the inspected project.
+The scanner performs static inspection only. It does not execute project code or modify the inspected project. Environment analysis reports variable names and never reads `.env` files or exposes configuration values.
 
 ## Project structure
 
@@ -42,4 +42,4 @@ tests/
 
 ## Status
 
-Phase 4: project discovery.
+Phase 5: environment analysis.
